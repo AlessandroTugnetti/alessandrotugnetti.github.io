@@ -13,7 +13,7 @@ from rendered_content import ContentStructure, rendering_errors, news_errors, Li
 
 SITE = "https://alessandrotugnetti.github.io"
 # This URL is published by the project's own GitHub Pages workflow.
-PROJECT_SITE_URLS = {f"{SITE}/utilities-dashboard/"}
+PROJECT_SITE_URLS = {f"{SITE}/personal-hq/"}
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
 errors = []
 
