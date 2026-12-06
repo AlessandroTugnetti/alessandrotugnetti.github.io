@@ -4,9 +4,9 @@
   {%- when 'period' -%}
     From {{ date_label }}
   {%- when 'bio' -%}
-    I work as a data scientist at {{ role.name }}, in the group of {{ role.colleagues | linked_authors }}.
+    I work as a data scientist in the {{ role.department }} at {{ role.name }}.
   {%- when 'news' -%}
-    I joined the Études, statistiques et Data Science department at {{ role.name }} as a data scientist.
-  {%- when 'colleagues' -%}
-    Working with {{ role.colleagues | linked_authors }}.
+    I joined the {{ role.department }} at {{ role.name }} as a data scientist.
+  {%- when 'department' -%}
+    {{ role.department }}
 {%- endcase -%}

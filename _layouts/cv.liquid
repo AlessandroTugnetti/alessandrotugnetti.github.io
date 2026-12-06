@@ -26,7 +26,7 @@ layout: default
               <h3>{{ item.position }}</h3>
               <p class="cv-meta">{{ item.name }}</p>
               {% if item.startDate %}
-                <p>{% include adem_role.liquid kind='colleagues' %}</p>
+                <p>{% include adem_role.liquid kind='department' %}</p>
               {% else %}
                 <p>{{ item.summary }}</p>
               {% endif %}

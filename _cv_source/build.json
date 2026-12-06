@@ -1,11 +1,12 @@
 {
   "mode": "imported-jobapplication",
   "source": "JobApplication/jobapplication/archive/lhoft-fintech-recruits-2026-en/CV Tugnetti_en.pdf",
-  "pdf_sha256": "71fa87ee00ee5da4ad5249d5de2e5cf0baa598cea58fc27f2acbe7b6e144dd59",
+  "pdf_sha256": "9ba848dcac25a163b44a1e160ae37a9cc81bb62e1242641d6191702bd9a0d4c3",
   "qa": {
     "pages": 1,
     "format": "A4",
     "language": "en",
     "layout": "editus-one-page-v1"
-  }
+  },
+  "publication_edit": "Phone number and telephone link removed from the original export."
 }

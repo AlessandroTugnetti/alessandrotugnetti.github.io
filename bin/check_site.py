@@ -157,30 +157,24 @@ role_regions = {
     "Home News": re.search(r'<section class="terminal-news"(.*?)</section>', home, re.S),
     "CV experience": re.search(r'aria-labelledby="cv-experience"(.*?)</section>', cv_source, re.S),
 }
+department = resume["web_work"][0]["department"]
 for region, match in role_regions.items():
     if not match:
         errors.append(f"{region}: missing ADEM display region")
         continue
     source = match.group(1)
     text = " ".join(unescape(re.sub(r"<[^>]+>", " ", source)).split())
-    links = LinkedText()
-    links.feed(source)
     if "ADEM" not in text or (region == "CV experience" and "Nov 2026" not in text):
         errors.append(f"{region}: missing dated ADEM role")
-    for name in ("Gabriele Marconi", "François-Xavier Borsi"):
-        url = next(a["url"] for a in identities if name in a["aliases"])
-        if region == "Home News":
-            if name in text or any(href == url for _, href in links.links):
-                errors.append(f"{region}: unexpected colleague name or link {name}")
-        elif (name, url) not in links.links:
-            errors.append(f"{region}: missing colleague link {name}")
+    if department not in text:
+        errors.append(f"{region}: missing ADEM department")
     if re.search(r"upcoming|I'll join|Starting 2 November", text):
         errors.append(f"{region}: role must use neutral dated wording")
 
 bio = role_regions["Home biography"]
 if bio:
     text = " ".join(unescape(re.sub(r"<[^>]+>", " ", bio.group(1))).split())
-    ordered = ["machine learning", "Vice President", "WeSTEM+", "I work as a data scientist at ADEM, in the group of"]
+    ordered = ["machine learning", "Vice President", "WeSTEM+", f"I work as a data scientist in the {department} at ADEM."]
     positions = [text.find(fragment) for fragment in ordered]
     if any(pos < 0 for pos in positions) or positions != sorted(positions):
         errors.append("Home biography: expected interests, QFI, WeSTEM+, then natural ADEM paragraph")
@@ -189,7 +183,7 @@ if news:
     text = " ".join(unescape(re.sub(r"<[^>]+>", " ", news.group(1))).split())
     if not re.search(r'<time[^>]*datetime="2026-11-02"[^>]*>\s*\[2 November\]\s*</time>', news.group(1)):
         errors.append("Home News: ADEM badge must show 2 November without the year")
-    if "I joined the Études, statistiques et Data Science department at ADEM as a data scientist." not in text:
+    if f"I joined the {department} at ADEM as a data scientist." not in text:
         errors.append("Home News: natural ADEM announcement missing")
 
 if not (root / "assets/pdf/Tugnetti_CV.pdf").read_bytes().startswith(b"%PDF-"):

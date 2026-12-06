@@ -139,6 +139,10 @@ def verify_imported_pdf(path):
     page = reader.pages[0]
     assert abs(float(page.mediabox.width) - 595.28) < 1 and abs(float(page.mediabox.height) - 841.89) < 1, 'Approved CV must be A4'
     text = re.sub(r'\s+', '', page.extract_text()).lower()
+    assert not re.search(r'(?:\+|00)352\d', text), 'Public CV contains a Luxembourg phone number'
+    for ref in page.get('/Annots', []):
+        action = ref.get_object().get('/A', {})
+        assert not str(action.get('/URI', '')).lower().startswith('tel:'), 'Public CV contains a telephone link'
     for label in ('Alessandro', 'Tugnetti', 'Education', 'Profile', 'Professional Experience', 'Research and Publications', 'Certificates'):
         assert re.sub(r'\s+', '', label).lower() in text, f'Missing approved English CV section: {label}'
     return {'pages': 1, 'format': 'A4', 'language': 'en', 'layout': 'editus-one-page-v1'}
@@ -170,7 +174,7 @@ def main():
         if state.get('mode') == 'imported-jobapplication':
             assert digest(PDF) == state['pdf_sha256'], 'Public PDF differs from the approved JobApplication export'
             assert verify_imported_pdf(PDF) == state['qa'], 'Imported CV properties changed'
-            print('Approved English JobApplication CV: one A4 page; PDF matches its pinned export. Edit and export in JobApplication to update it.')
+            print('Approved English JobApplication CV: one A4 page; PDF matches its pinned public version. Edit and export in JobApplication to update it.')
             return
     generated = generate(json.loads(DATA.read_text()))
     if args.check:
